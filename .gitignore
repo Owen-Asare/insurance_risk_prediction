@@ -1,0 +1,17 @@
+# Virtual environment
+.venv/
+
+# VS Code
+.vscode/
+
+# Python cache
+__pycache__/
+.ipynb_checkpoints/
+
+# Training datasets
+Insurance.csv
+Companies Ins.Data.xlsx
+
+# Local model copies
+insurance_risk_model.pk1
+model_columns.pk1
