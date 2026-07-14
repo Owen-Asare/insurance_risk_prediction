@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import joblib
 import plotly.graph_objects as go
+import time
 
 # Loading model
 model = joblib.load("insurance_risk_model.pk1")
@@ -156,6 +157,8 @@ with right:
 
             with st.spinner("🔍 Analyzing customer profile..."):
 
+                time.sleep(3.0)
+
                 # Create input dataframe
                 input_data = pd.DataFrame(
                     0,
@@ -206,26 +209,16 @@ with right:
             # Risk category and premium
             if prediction <= 30:
                 risk = "🟢 Low Risk"
-                premium = "GHS 1,500"
                 st.success(risk)
 
             elif prediction <= 60:
                 risk = "🟡 Medium Risk"
-                premium = "GHS 2,500"
                 st.warning(risk)
 
             else:
                 risk = "🔴 High Risk"
-                premium = "GHS 4,000"
                 st.error(risk)
 
-            with col2:
-                st.metric(
-                    "💰 Recommended Premium",
-                    premium
-                )
-
-            st.markdown("---")
 
             st.subheader("📌 Summary")
 
@@ -235,6 +228,6 @@ with right:
 
 **Risk Category:** {risk}
 
-**Recommendation:** The customer is classified as **{risk.replace('🟢','').replace('🟡','').replace('🔴','').strip()}** based on the provided profile. The recommended premium is **{premium}**.
+
 """
             )
