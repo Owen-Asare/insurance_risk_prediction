@@ -5,8 +5,28 @@ import plotly.graph_objects as go
 import time
 
 # Loading model
-model = joblib.load("insurance_risk_model.pk1")
-model_columns = joblib.load("model_columns.pk1")
+from huggingface_hub import hf_hub_download
+
+@st.cache_resource
+def load_model():
+
+    model_path = hf_hub_download(
+        repo_id="Owen-Asare/insurance-risk-model",
+        filename="insurance_risk_model.pk1"
+    )
+
+    columns_path = hf_hub_download(
+        repo_id="Owen-Asare/insurance-risk-model",
+        filename="model_columns.pk1"
+    )
+
+    model = joblib.load(model_path)
+    model_columns = joblib.load(columns_path)
+
+    return model, model_columns
+
+
+model, model_columns = load_model()
 
 # Page Title
 st.set_page_config(
@@ -157,7 +177,7 @@ with right:
 
             with st.spinner("🔍 Analyzing customer profile..."):
 
-                time.sleep(3.0)
+                time.sleep(1.5)
 
                 # Create input dataframe
                 input_data = pd.DataFrame(
