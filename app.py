@@ -28,6 +28,9 @@ def load_model():
 
 model, model_columns = load_model()
 
+with st.spinner("Loading machine learning model..."):
+    model, model_columns = load_model()
+
 # Page Title
 st.set_page_config(
     page_title="Insurance Risk Prediction",
