@@ -2,11 +2,19 @@ import streamlit as st
 import pandas as pd
 import joblib
 import plotly.graph_objects as go
+import base64
 import time
-
-# Loading model
 from huggingface_hub import hf_hub_download
 
+# Loading the image
+def get_base64(image_path):
+    with open(image_path, "rb") as image:
+        return base64.b64encode(image.read()).decode()
+    
+
+    bg_image = get_base64("images/background.png")
+
+# Loading model
 @st.cache_resource
 def load_model():
 
@@ -38,45 +46,41 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
-st.markdown("""
+
+# Landing Page
+if "enter_app" not in st.session_state:
+    st.session_state.enter_app = False
+
+def get_base64(image_path):
+    with open(image_path, "rb") as image:
+        return base64.b64encode(image.read()).decode()
+
+bg_image = get_base64("images/background.png")
+
+st.markdown(
+    f"""
 <style>
 
-.main{
-    background-color:#F5F7FA;
-}
+.stApp {{
 
-.block-container{
-    padding-top:2rem;
-}
+background-image:
+linear-gradient(
+rgba(5,25,55,.80),
+rgba(5,25,55,.80)
+),
+url("data:image/png;base64,{bg_image}");
 
-h1,h2,h3{
-    color:#0A2647;
-}
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
 
-.stButton>button{
-    width:100%;
-    height:55px;
-    background:#0A2647;
-    color:white;
-    border-radius:12px;
-    border:none;
-    font-size:18px;
-    font-weight:bold;
-}
-
-.stButton>button:hover{
-    background:#144272;
-}
-
-div[data-testid="metric-container"]{
-    background:white;
-    border-radius:12px;
-    padding:15px;
-    box-shadow:0px 2px 10px rgba(0,0,0,.08);
-}
+}}
 
 </style>
-""", unsafe_allow_html=True)
+""",
+unsafe_allow_html=True
+)
 
 st.title("🛡️ Insurance Risk Assessment System")
 
