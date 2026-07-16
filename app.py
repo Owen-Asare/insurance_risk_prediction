@@ -15,6 +15,13 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+# ==========================================
+# INITIALIZE SESSION STATE
+# ==========================================
+
+if "page" not in st.session_state:
+    st.session_state.page = "landing"
+
 # Loading the image
 def get_base64(image_path):
     with open(image_path, "rb") as image:
@@ -48,92 +55,44 @@ with st.spinner("Loading machine learning model..."):
 
 
 
-# =====================================================
-# LANDING PAGE SESSION STATE
-# =====================================================
-
-# Create a session variable to know whether
-# the user is on the landing page or prediction page.
-if "page" not in st.session_state:
-    st.session_state.page = "landing"
-
-bg_image = get_base64("images/background.png")
-
-st.markdown(
-    f"""
-<style>
-
-.stApp {{
-
-background-image:
-linear-gradient(
-rgba(5,25,55,.80),
-rgba(5,25,55,.80)
-),
-url("data:image/png;base64,{bg_image}");
-
-background-size:cover;
-background-position:center;
-background-repeat:no-repeat;
-background-attachment:fixed;
-
-}}
-
-</style>
-""",
-unsafe_allow_html=True
-)
-
-# =====================================================
+# ===========================
 # LANDING PAGE
-# =====================================================
+# ===========================
 
 if st.session_state.page == "landing":
+     # Main title
+    st.title("🛡️ Insurance Risk Prediction System")
 
-    st.markdown(
+    # Subtitle
+    st.subheader("AI-Powered Insurance Risk Assessment")
+
+    # Description
+    st.write(
         """
-        <div style="height:85vh;
-                    display:flex;
-                    flex-direction:column;
-                    justify-content:center;
-                    align-items:center;
-                    text-align:center;">
+        Welcome to the Insurance Risk Prediction System.
 
-            <h1 style="
-                font-size:60px;
-                color:white;
-                font-weight:bold;
-            ">
-                🛡️ Insurance Risk Prediction System
-            </h1>
+        This application uses Machine Learning to estimate the
+        insurance risk of a customer based on personal,
+        financial and claims information.
 
-            <h3 style="color:white;">
-                AI-Powered Insurance Risk Assessment
-            </h3>
-
-            <br>
-
-            <p style="
-                color:white;
-                font-size:22px;
-                width:70%;
-                margin:auto;
-            ">
-
-            Predict customer insurance risk using
-            Machine Learning and Business Intelligence.
-
-            </p>
-
-        </div>
-
-        """,
-        unsafe_allow_html=True
+        Click the button below to begin.
+        """
     )
 
-    col1, col2, col3 = st.columns([3,2,3])
+    # Display the background image
+    st.image("images/background.png", use_container_width=True)
 
-    with col2:
+    # Add some spacing
+    st.markdown("<br>", unsafe_allow_html=True)
+
+   
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    # Center the button
+    left, middle, right = st.columns([2,2,2])
+
+    with middle:
 
         if st.button(
             "🚀 Start Application",
