@@ -9,7 +9,7 @@ from huggingface_hub import hf_hub_download
 
 # Page Title
 st.set_page_config(
-    page_title="Insurance Risk Prediction",
+    page_title="Enterprise Life Insurance",
     page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="expanded"
