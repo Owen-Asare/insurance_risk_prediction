@@ -5,4 +5,3 @@ scikit-learn
 joblib
 huggingface_hub
 plotly
-base64
