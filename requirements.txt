@@ -5,3 +5,4 @@ scikit-learn
 joblib
 huggingface_hub
 plotly
+openpyxl
