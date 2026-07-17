@@ -61,7 +61,7 @@ with st.spinner("Loading machine learning model..."):
 
 if st.session_state.page == "landing":
      # Main title
-    st.title("🛡️ Insurance Risk Prediction System")
+    st.title("🛡️ Enterprise Life Insurance")
 
     # Subtitle
     st.subheader("AI-Powered Insurance Risk Assessment")
@@ -111,179 +111,287 @@ if st.session_state.page == "landing":
 # =====================================================
 
 if st.session_state.page == "prediction":
-    st.title("🛡️ Insurance Risk Assessment System")
+    # ========================================
+    # SIDEBAR PAGE
+    # ========================================
+    st.sidebar.title("Assessment Mode")
 
-    st.caption(
-        "Predict customer insurance risk using Machine Learning and Business Intelligence."
+    mode = st.sidebar.radio(
+        "Select Assessment Type",
+        [
+            "Single Customer",
+            "Bulk Customer Dataset"
+        ]
     )
 
-    left, right = st.columns([1.2, 1])
+    # ====================================
+    # SINGLE CUSTOMER
+    # ====================================
 
-    with left:
+    if mode == "Single Customer":
 
-        st.subheader("📋 Customer Information")
+        st.title("🛡️ Insurance Risk Assessment System")
 
-        age = st.number_input(
-            "👤 Age",
-            min_value=18,
-            max_value=100,
+        st.caption(
+            "Predict customer insurance risk using Machine Learning and Business Intelligence."
+        )
+
+        left_space, content, right_space = st.columns([2, 3, 2])
+
+        with content:
+
+            st.subheader("📋 Customer Information")
+
+            age = st.number_input(
+                "👤 Age",
+                min_value=18,
+                max_value=100,
+                value=None,
+                placeholder="Enter customer's age"
+            )
+
+            income = st.number_input(
+                "💰 Monthly Income (GHS)",
+                min_value=0.0,
+                value=None,
+                placeholder="Enter monthly income"
+            )
+
+            bmi = st.number_input(
+            "⚖️ Body Mass Index (BMI)",
+            min_value=10.0,
+            max_value=50.0,
             value=None,
-            placeholder="Enter customer's age"
-        )
+            placeholder="Enter BMI (10 - 50)",
+            help="Valid BMI range: 10 to 50."
+            )
 
-        income = st.number_input(
-            "💰 Monthly Income (GHS)",
-            min_value=0.0,
-            value=None,
-            placeholder="Enter monthly income"
-        )
+            dependents = st.selectbox(
+                "👨‍👩‍👧 Number of Dependents",
+                options=list(range(0, 11)),
+                index=None,
+                placeholder="Select number of dependents"
+            )
 
-        bmi = st.number_input(
-        "⚖️ Body Mass Index (BMI)",
-        min_value=10.0,
-        max_value=50.0,
-        value=None,
-        placeholder="Enter BMI (10 - 50)",
-        help="Valid BMI range: 10 to 50."
-        )
+            st.markdown("---")
 
-        dependents = st.selectbox(
-            "👨‍👩‍👧 Number of Dependents",
-            options=list(range(0, 11)),
-            index=None,
-            placeholder="Select number of dependents"
-        )
+            st.subheader("🩺 Health & Claims Information")
 
-        st.markdown("---")
+            claim_frequency = st.selectbox(
+                "📄 Claim Frequency",
+                options=[0, 1, 2, 3, 4],
+                index=None,
+                placeholder="Select claim frequency"
+            )
 
-        st.subheader("🩺 Health & Claims Information")
+            smoker = st.selectbox(
+                "🚬 Smoking Status",
+                options=["No", "Yes"],
+                index=None,
+                placeholder="Select smoking status"
+            )
 
-        claim_frequency = st.selectbox(
-            "📄 Claim Frequency",
-            options=[0, 1, 2, 3, 4],
-            index=None,
-            placeholder="Select claim frequency"
-        )
+            claim_severity = st.selectbox(
+                "📊 Claim Severity",
+                options=["Low", "Medium", "High"],
+                index=None,
+                placeholder="Select claim severity"
+            )
 
-        smoker = st.selectbox(
-            "🚬 Smoking Status",
-            options=["No", "Yes"],
-            index=None,
-            placeholder="Select smoking status"
-        )
+            payment = st.selectbox(
+                "💳 Payment Behaviour",
+                options=[
+                    "Consistent",
+                    "Occasionally Late",
+                    "Frequently Late"
+                ],
+                index=None,
+                placeholder="Select payment behaviour"
+            )
 
-        claim_severity = st.selectbox(
-            "📊 Claim Severity",
-            options=["Low", "Medium", "High"],
-            index=None,
-            placeholder="Select claim severity"
-        )
+            st.markdown("---")
 
-        payment = st.selectbox(
-            "💳 Payment Behaviour",
-            options=[
-                "Consistent",
-                "Occasionally Late",
-                "Frequently Late"
-            ],
-            index=None,
-            placeholder="Select payment behaviour"
-        )
+            st.subheader("📊 Prediction Result")
 
-    with right:
+            if st.button("🛡️ Assess Customer Risk", use_container_width=True):
 
-        st.subheader("📊 Prediction Result")
-
-        if st.button("🔍 Predict Risk", use_container_width=True):
-
-            # Check if all fields have been completed
-            if any(v is None for v in [
-                age,
-                income,
-                bmi,
-                dependents,
-                claim_frequency,
-                smoker,
-                claim_severity,
-                payment
-            ]):
-                st.warning("⚠️ Please complete all fields before making a prediction.")
-
-            else:
-
-                with st.spinner("🔍 Analyzing customer profile..."):
-
-                    time.sleep(1.5)
-
-                    # Create input dataframe
-                    input_data = pd.DataFrame(
-                        0,
-                        index=[0],
-                        columns=model_columns
-                    )
-
-                    # Numerical features
-                    input_data["Age"] = age
-                    input_data["Monthly_Income_GHS"] = income
-                    input_data["BMI"] = bmi
-                    input_data["Dependents"] = dependents
-                    input_data["Claim_Frequency"] = claim_frequency
-
-                    # Smoker
-                    if smoker == "Yes":
-                        input_data["Smoker_Yes"] = 1
-
-                    # Payment Behaviour
-                    if payment == "Frequently Late":
-                        input_data["Payment_Behavior_Frequently Late"] = 1
-
-                    elif payment == "Occasionally Late":
-                        input_data["Payment_Behavior_Occasionally Late"] = 1
-
-                    # Claim Severity
-                    if claim_severity == "High":
-                        input_data["Claim_Severity_High"] = 1
-
-                    elif claim_severity == "Medium":
-                        input_data["Claim_Severity_Medium"] = 1
-
-                    elif claim_severity == "Low":
-                        input_data["Claim_Severity_Low"] = 1
-
-                    # Predict
-                    prediction = float(model.predict(input_data)[0])
-
-                # Display metrics
-                col1, col2 = st.columns(2)
-
-                with col1:
-                    st.metric(
-                        "🎯 Risk Score",
-                        f"{prediction:.1f}"
-                    )
-
-                # Risk category and premium
-                if prediction <= 30:
-                    risk = "🟢 Low Risk"
-                    st.success(risk)
-
-                elif prediction <= 60:
-                    risk = "🟡 Medium Risk"
-                    st.warning(risk)
+                # Check if all fields have been completed
+                if any(v is None for v in [
+                    age,
+                    income,
+                    bmi,
+                    dependents,
+                    claim_frequency,
+                    smoker,
+                    claim_severity,
+                    payment
+                ]):
+                    st.warning("⚠️ Please complete all fields before making a prediction.")
 
                 else:
-                    risk = "🔴 High Risk"
-                    st.error(risk)
+
+                    with st.spinner("🔍 Analyzing customer profile..."):
+
+                        time.sleep(1.5)
+
+                        # Create input dataframe
+                        input_data = pd.DataFrame(
+                            0,
+                            index=[0],
+                            columns=model_columns
+                        )
+
+                        # Numerical features
+                        input_data["Age"] = age
+                        input_data["Monthly_Income_GHS"] = income
+                        input_data["BMI"] = bmi
+                        input_data["Dependents"] = dependents
+                        input_data["Claim_Frequency"] = claim_frequency
+
+                        # Smoker
+                        if smoker == "Yes":
+                            input_data["Smoker_Yes"] = 1
+
+                        # Payment Behaviour
+                        if payment == "Frequently Late":
+                            input_data["Payment_Behavior_Frequently Late"] = 1
+
+                        elif payment == "Occasionally Late":
+                            input_data["Payment_Behavior_Occasionally Late"] = 1
+
+                        # Claim Severity
+                        if claim_severity == "High":
+                            input_data["Claim_Severity_High"] = 1
+
+                        elif claim_severity == "Medium":
+                            input_data["Claim_Severity_Medium"] = 1
+
+                        elif claim_severity == "Low":
+                            input_data["Claim_Severity_Low"] = 1
+
+                        # Predict
+                        prediction = float(model.predict(input_data)[0])
+
+                    # Display metrics
+                    col1, col2 = st.columns(2)
+
+                    with col1:
+                        st.metric(
+                            "🎯 Risk Score",
+                            f"{prediction:.1f}"
+                        )
+
+                    # Risk category and premium
+                    if prediction <= 30:
+                        risk = "🟢 Low Risk"
+                        st.success(risk)
+
+                    elif prediction <= 60:
+                        risk = "🟡 Medium Risk"
+                        st.warning(risk)
+
+                    else:
+                        risk = "🔴 High Risk"
+                        st.error(risk)
 
 
-                st.subheader("📌 Summary")
+                    st.subheader("📌 Summary")
 
-                st.info(
-                    f"""
-    **Risk Score:** {prediction:.1f}
+                    st.info(
+                        f"""
+        **Risk Score:** {prediction:.1f}
 
-    **Risk Category:** {risk}
+        **Risk Category:** {risk}
 
 
-    """
-                )
+        """
+                    )
+    
+
+if mode == "Bulk Customer Dataset":
+
+    st.title("📁 Bulk Customer Risk Assessment")
+
+    uploaded_file = st.file_uploader(
+        "Upload Customer Dataset",
+        type=["csv", "xlsx"]
+    )
+
+    
+    if uploaded_file is not None:
+
+        # Read the file
+        if uploaded_file.name.endswith(".xlsx"):
+            df = pd.read_excel(uploaded_file)
+        else:
+            df = pd.read_csv(uploaded_file)
+
+        st.success("Dataset uploaded successfully!")
+        st.dataframe(df.head(10))
+
+        # Validate columns
+        required_columns = [
+            "Age",
+            "Monthly_Income_GHS",
+            "BMI",
+            "Dependents",
+            "Claim_Frequency",
+            "Smoker",
+            "Payment_Behavior",
+            "Claim_Severity"
+        ]
+
+        missing = [col for col in required_columns if col not in df.columns]
+
+        if missing:
+            st.error(f"Missing columns: {', '.join(missing)}")
+            st.stop()
+
+        st.success("All required columns are present.")
+
+        # Prepare data
+        prediction_df = df.copy()
+
+        prediction_df = pd.get_dummies(
+            prediction_df,
+            columns=[
+                "Smoker",
+                "Payment_Behavior",
+                "Claim_Severity"
+            ],
+            drop_first=True
+        )
+
+        # Match training columns
+        for col in model_columns:
+            if col not in prediction_df.columns:
+                prediction_df[col] = 0
+
+        prediction_df = prediction_df[model_columns]
+
+        # Prediction
+        # Prediction
+    if st.button("🛡️ Run Risk Assessment", key="bulk_predict"):
+
+        with st.spinner("Assessing customer risk..."):
+
+            predictions = model.predict(prediction_df)
+
+            df["Risk Score"] = predictions
+
+            # Add Risk Category
+            def risk_category(score):
+                if score < 30:
+                    return "Low"
+                elif score < 60:
+                    return "Medium"
+                else:
+                    return "High"
+
+            df["Risk Category"] = df["Risk Score"].apply(risk_category)
+            report_df = df[["Full_Name", "Risk Score", "Risk Category"]]
+
+            st.subheader("Risk Assessment Report")
+            st.dataframe(report_df.head(10))
+
+            st.success("✅ Risk Assessment Completed!")
