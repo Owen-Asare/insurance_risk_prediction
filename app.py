@@ -4,6 +4,8 @@ import joblib
 import plotly.graph_objects as go
 import base64
 import time
+
+from io import BytesIO
 from huggingface_hub import hf_hub_download
 
 
@@ -327,7 +329,9 @@ if mode == "Bulk Customer Dataset":
             df = pd.read_csv(uploaded_file)
 
         st.success("Dataset uploaded successfully!")
-        st.dataframe(df.head(10))
+
+        st.write(f"Dataset contains **{len(df):,}** customer records.")
+        st.dataframe(df.head(20), use_container_width=True)
 
         # Validate columns
         required_columns = [
@@ -347,7 +351,7 @@ if mode == "Bulk Customer Dataset":
             st.error(f"Missing columns: {', '.join(missing)}")
             st.stop()
 
-        st.success("All required columns are present.")
+        st.success("✅ All required columns are present.")
 
         # Prepare data
         prediction_df = df.copy()
@@ -369,29 +373,56 @@ if mode == "Bulk Customer Dataset":
 
         prediction_df = prediction_df[model_columns]
 
-        # Prediction
-        # Prediction
-    if st.button("🛡️ Run Risk Assessment", key="bulk_predict"):
+        # Run Prediction
+        if st.button("🛡️ Run Risk Assessment", key="bulk_predict"):
 
-        with st.spinner("Assessing customer risk..."):
+            with st.spinner("Assessing customer risk..."):
 
-            predictions = model.predict(prediction_df)
+                predictions = model.predict(prediction_df)
 
-            df["Risk Score"] = predictions
+                df["Risk Score"] = predictions
 
-            # Add Risk Category
-            def risk_category(score):
-                if score < 30:
-                    return "Low"
-                elif score < 60:
-                    return "Medium"
-                else:
-                    return "High"
+                # Risk Category
+                def risk_category(score):
+                    if score < 30:
+                        return "Low"
+                    elif score < 60:
+                        return "Medium"
+                    else:
+                        return "High"
 
-            df["Risk Category"] = df["Risk Score"].apply(risk_category)
-            report_df = df[["Full_Name", "Risk Score", "Risk Category"]]
+                df["Risk Category"] = df["Risk Score"].apply(risk_category)
 
-            st.subheader("Risk Assessment Report")
-            st.dataframe(report_df.head(10))
+                report_df = df[[
+                    "Full_Name",
+                    "Risk Score",
+                    "Risk Category"
+                ]]
 
-            st.success("✅ Risk Assessment Completed!")
+                st.success(f"✅ Risk assessment completed for **{len(report_df):,}** customers.")
+
+                st.subheader("Risk Assessment Report (Preview)")
+                st.dataframe(
+                    report_df.head(20),
+                    use_container_width=True
+                )
+
+                # Create downloadable Excel
+                output = BytesIO()
+
+                with pd.ExcelWriter(output, engine="openpyxl") as writer:
+                    report_df.to_excel(
+                        writer,
+                        index=False,
+                        sheet_name="Risk Assessment"
+                    )
+
+                st.download_button(
+                    label="📥 Download Full Risk Assessment Report",
+                    data=output.getvalue(),
+                    file_name="Enterprise_Life_Risk_Assessment.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    use_container_width=True
+                )
+
+                st.success("✅ Risk Assessment Completed!")
