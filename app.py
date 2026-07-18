@@ -62,27 +62,40 @@ with st.spinner("Loading App"):
 # ===========================
 
 if st.session_state.page == "landing":
-     # Main title
-    st.title("🛡️ Enterprise Life Insurance")
+    st.markdown("""
+                <h1 style="
+                    color:#00943b;
+                    font-size:58px;
+                    font-weight:800;
+                    margin-bottom:20px;">
+                🐎Enterprise Life Insurance
+                </h1>
 
-    # Subtitle
-    # st.subheader("AI-Powered Insurance Risk Assessment")
+                <p style="
+                    color:#ffffff;
+                    font-size:24px;
+                    font-weight:600;">
+                Welcome to Enterprise Life Insurance Risk Prediction System.
+                </p>
 
-    # Description
-    st.write(
-        """
-        Welcome to Enterprise Life Insurance Risk Prediction System.
+                <p style="
+                    color:#ffffff;
+                    font-size:20px;
+                    line-height:1.8;">
+                This application uses Machine Learning to estimate the insurance risk of a customer
+                based on personal, financial and claims information.
+                </p>
 
-        This application uses Machine Learning to estimate the
-        insurance risk of a customer based on personal,
-        financial and claims information.
-
-        Click the button below to begin.
-        """
-    )
+                <p style="
+                    color:#00C853;
+                    font-size:20px;
+                    font-weight:bold;">
+                Click the button below to begin.
+                </p>""",     unsafe_allow_html=True
+                )
 
     # Display the background image
-    st.image("images/background5.png", use_container_width=True)
+    st.image("images/background2.jpeg", use_container_width=True)
 
     # Add some spacing
     st.markdown("<br>", unsafe_allow_html=True)
@@ -95,18 +108,33 @@ if st.session_state.page == "landing":
     left, middle, right = st.columns([2,2,2])
 
     with middle:
+        st.markdown("""
+                        <style>
+                        div.stButton > button {
+                            background-color: #00843D;
+                            color: white;
+                            border-radius: 10px;
+                            border: none;
+                            height: 3em;
+                            font-size: 18px;
+                            font-weight: bold;
+                        }
 
+                        div.stButton > button:hover {
+                            background-color: #006B31;
+                            color: white;
+                        }
+                        </style>""",   unsafe_allow_html=True)
+
+        # APPLICATION BUTTON
         if st.button(
             "🚀 Start Application",
             use_container_width=True,
-            type="primary"
+           # type="primary"
         ):
-
             st.session_state.page = "prediction"
-
             st.rerun()
-
-    st.stop()
+        st.stop()
 
 # =====================================================
 # PREDICTION PAGE
@@ -117,26 +145,84 @@ if st.session_state.page == "prediction":
     # SIDEBAR PAGE
     # ========================================
     st.sidebar.title("Assessment Mode")
+    st.sidebar.markdown("""
+                        <p style="color:white; text-align:center;">
+                        Risk Assessment System
+                        </p>
+                        <hr style="border:1px solid #00A651;">
+                        """,   unsafe_allow_html=True
+                        )
+    
 
     mode = st.sidebar.radio(
-        "Select Assessment Type",
-        [
-            "Single Customer",
-            "Bulk Customer Dataset"
-        ]
+    "Choose Assessment Mode",
+    (
+        "👤 Single Customer",
+        "📁 Bulk Customer Dataset"
     )
+)
+    st.markdown("""
+                <style>
+
+                /* Sidebar background */
+                [data-testid="stSidebar"] {
+                    background-color: #0E1A24;
+                }
+
+                /* Sidebar title */
+                [data-testid="stSidebar"] h1 {
+                    color: #00A651;
+                    font-weight: bold;
+                }
+
+                /* Radio label */
+                [data-testid="stSidebar"] label,
+                [data-testid="stSidebar"] p {
+                    color: white;
+                    font-size: 16px;
+                }
+
+                /* Radio button selected text */
+                [data-testid="stSidebar"] .stRadio label {
+                    color: white;
+                }
+
+                /* Horizontal line */
+                [data-testid="stSidebar"] hr {
+                    border-color: #00A651;
+                }
+
+                </style>""",  unsafe_allow_html=True)
+    
 
     # ====================================
     # SINGLE CUSTOMER
     # ====================================
 
-    if mode == "Single Customer":
+    if mode == "👤 Single Customer":
 
-        st.title("🛡️ Insurance Risk Assessment System")
+        st.markdown("""
+<h1 style="
+    text-align: center;
+    color: #00A651;
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 10px;
+">
+🛡️ Insurance Risk Assessment System
+</h1>
 
-        st.caption(
-            "Predict customer insurance risk using Machine Learning and Business Intelligence."
-        )
+<p style="
+    text-align: center;
+    color: #D8DEE9;
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 35px;
+">
+Predict customer insurance risk using <strong>Machine Learning</strong> and
+<strong>Business Intelligence</strong>.
+</p>
+""", unsafe_allow_html=True)
 
         left_space, content, right_space = st.columns([2, 3, 2])
 
@@ -310,7 +396,10 @@ if st.session_state.page == "prediction":
                     )
     
 
-if mode == "Bulk Customer Dataset":
+# ===================================
+# BULK CUSTOMERS
+# ===================================
+if mode == "📁 Bulk Customer Dataset":
 
     st.title("📁 Bulk Customer Risk Assessment")
 
