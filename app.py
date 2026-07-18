@@ -146,9 +146,6 @@ if st.session_state.page == "prediction":
     # ========================================
     st.sidebar.title("Assessment Mode")
     st.sidebar.markdown("""
-                        <p style="color:white; text-align:center;">
-                        Risk Assessment System
-                        </p>
                         <hr style="border:1px solid #00A651;">
                         """,   unsafe_allow_html=True
                         )
@@ -202,27 +199,27 @@ if st.session_state.page == "prediction":
     if mode == "👤 Single Customer":
 
         st.markdown("""
-<h1 style="
-    text-align: center;
-    color: #00A651;
-    font-size: 48px;
-    font-weight: 700;
-    margin-bottom: 10px;
-">
-🛡️ Insurance Risk Assessment System
-</h1>
+                    <h1 style="
+                        text-align: center;
+                        color: #00A651;
+                        font-size: 48px;
+                        font-weight: 700;
+                        margin-bottom: 10px;
+                    ">
+                    Insurance Risk Assessment System
+                    </h1>
 
-<p style="
-    text-align: center;
-    color: #D8DEE9;
-    font-size: 20px;
-    margin-top: 0;
-    margin-bottom: 35px;
-">
-Predict customer insurance risk using <strong>Machine Learning</strong> and
-<strong>Business Intelligence</strong>.
-</p>
-""", unsafe_allow_html=True)
+                    <h2 style="
+                        text-align: center;
+                        color: #ffffff;
+                        font-size: 20px;
+                        margin-top: 0;
+                        margin-bottom: 35px;
+                    ">
+                    Predict customer insurance risk using <strong>Machine Learning</strong> and
+                    <strong>Business Intelligence</strong>.
+                    </h2>""",    unsafe_allow_html=True
+                    )
 
         left_space, content, right_space = st.columns([2, 3, 2])
 
@@ -299,9 +296,25 @@ Predict customer insurance risk using <strong>Machine Learning</strong> and
 
             st.markdown("---")
 
-            st.subheader("📊 Prediction Result")
+            st.markdown("""
+                        <style>
+                        div.stButton > button {
+                            background-color: #00843D;
+                            color: white;
+                            border-radius: 10px;
+                            border: none;
+                            height: 3em;
+                            font-size: 18px;
+                            font-weight: bold;
+                        }
 
-            if st.button("🛡️ Assess Customer Risk", use_container_width=True):
+                        div.stButton > button:hover {
+                            background-color: #006B31;
+                            color: white;
+                        }
+                        </style>""",   unsafe_allow_html=True)
+
+            if st.button("🛡️ Run Assessment", use_container_width=True):
 
                 # Check if all fields have been completed
                 if any(v is None for v in [
@@ -463,7 +476,7 @@ if mode == "📁 Bulk Customer Dataset":
         prediction_df = prediction_df[model_columns]
 
         # Run Prediction
-        if st.button("🛡️ Run Risk Assessment", key="bulk_predict"):
+        if st.button("🛡️ Run Assessment", key="bulk_predict"):
 
             with st.spinner("Assessing customer risk..."):
 
