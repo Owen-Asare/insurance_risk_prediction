@@ -12,7 +12,7 @@ from huggingface_hub import hf_hub_download
 # Page Title
 st.set_page_config(
     page_title="Enterprise Life Insurance",
-    page_icon="🛡️",
+    page_icon="🐎",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -32,7 +32,7 @@ def get_base64(image_path):
 
     bg_image = get_base64("images/background.png")
 
-# Loading model
+# Loading model from hugging face
 @st.cache_resource
 def load_model():
 
@@ -51,8 +51,8 @@ def load_model():
 
     return model, model_columns
 
-
-with st.spinner("Loading machine learning model..."):
+# 
+with st.spinner("Loading App"):
     model, model_columns = load_model()
 
 
@@ -66,12 +66,12 @@ if st.session_state.page == "landing":
     st.title("🛡️ Enterprise Life Insurance")
 
     # Subtitle
-    st.subheader("AI-Powered Insurance Risk Assessment")
+    # st.subheader("AI-Powered Insurance Risk Assessment")
 
     # Description
     st.write(
         """
-        Welcome to the Insurance Risk Prediction System.
+        Welcome to Enterprise Life Insurance Risk Prediction System.
 
         This application uses Machine Learning to estimate the
         insurance risk of a customer based on personal,
@@ -82,7 +82,7 @@ if st.session_state.page == "landing":
     )
 
     # Display the background image
-    st.image("images/background.png", use_container_width=True)
+    st.image("images/background5.png", use_container_width=True)
 
     # Add some spacing
     st.markdown("<br>", unsafe_allow_html=True)
