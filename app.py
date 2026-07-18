@@ -144,6 +144,11 @@ if st.session_state.page == "prediction":
     # ========================================
     # SIDEBAR PAGE
     # ========================================
+
+    # Back to Landing Page
+    if st.sidebar.button("🏠Home", use_container_width=True):
+        st.session_state.page = "landing"
+        st.rerun()
     st.sidebar.title("Assessment Mode")
     st.sidebar.markdown("""
                         <hr style="border:1px solid #00A651;">
